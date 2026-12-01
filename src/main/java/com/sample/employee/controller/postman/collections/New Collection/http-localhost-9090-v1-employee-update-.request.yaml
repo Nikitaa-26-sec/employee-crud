@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://localhost:9090/v1/employee/update/
+description: ""
+url: http://localhost:8080/employee/update/1
+method: PUT
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \    \"firstName\": \"ABC\",\r
+
+    \    \"dept\": \"HR\",\r
+
+    \    \"email\": \"abc@gmail.com\"\r
+
+    }\r\n"
+order: 1000

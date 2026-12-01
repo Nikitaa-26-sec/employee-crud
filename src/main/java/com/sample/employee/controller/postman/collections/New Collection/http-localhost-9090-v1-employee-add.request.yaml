@@ -1,0 +1,16 @@
+$kind: http-request
+name: http://localhost:9090/v1/employee/add
+url: http://localhost:8080/employee/add
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\": \"SK\",\r
+
+    \    \"dept\": \"Sales\",\r
+
+    \    \"email\": \"sk@gmail.com\"\r
+
+    }"
+order: 781
