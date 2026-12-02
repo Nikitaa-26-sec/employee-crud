@@ -1,5 +1,5 @@
 $kind: http-request
-name: http://localhost:9090/v1/employee/fetch-all
+name: http://localhost:9090/1.0/employee/fetch-all
 url: http://localhost:8080/employee/fetch-all
 method: GET
 order: 720

@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@RequestMapping ("/v1/employee")
+@RequestMapping ("/{version}/employee")
 @RestController
 
 public class EmployeeController {

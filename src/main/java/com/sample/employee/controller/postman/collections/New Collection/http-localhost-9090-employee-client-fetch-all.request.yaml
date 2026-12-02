@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:9090/employee-client/fetch-all
+description: ""
+url: http://localhost:9090/employee-client/fetch-all
+method: GET
+body:
+  type: json
+  content: ""
+order: 5000

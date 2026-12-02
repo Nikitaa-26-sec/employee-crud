@@ -1,5 +1,5 @@
 $kind: http-request
-name: http://localhost:9090/v1/employee/add
+name: http://localhost:9090/1.0/employee/add
 url: http://localhost:8080/employee/add
 method: POST
 body:
