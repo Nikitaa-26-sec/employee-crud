@@ -3,6 +3,7 @@ package com.sample.employee.service;
 
 import com.sample.employee.entity.Employee;
 import com.sample.employee.repository.EmployeeRepository;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,6 +25,7 @@ public class EmployeeService {
     public List<Employee> findAll() {
         return employeeRepository.findAll();
     }
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteEmployee(Long id) {
         employeeRepository.deleteById(id);
     }
