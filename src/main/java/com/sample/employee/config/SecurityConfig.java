@@ -1,5 +1,7 @@
+
 package com.sample.employee.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -15,7 +17,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
-
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -25,22 +26,43 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
     @Bean
-    public UserDetailsService userDetailsService() {
-        UserDetails user = User.builder().username("XYZ").password(passwordEncoder().encode("XYZ123")).roles("admin","user").build();
+    public UserDetailsService userDetailsService(
+            PasswordEncoder passwordEncoder,
+            @Value("${ADMIN_PASSWORD}") String adminPassword,
+            @Value("${USER_PASSWORD}") String userPassword) {
 
-        UserDetails admin=User.builder().username("Admin").password(passwordEncoder().encode("Admin123")).roles("admin").build();
-        return new InMemoryUserDetailsManager(user,admin);
+        UserDetails user = User.builder()
+                .username("XYZ")
+                .password(passwordEncoder.encode(userPassword))
+                .roles("USER")
+                .build();
 
+        UserDetails admin = User.builder()
+                .username("Admin")
+                .password(passwordEncoder.encode(adminPassword))
+                .roles("ADMIN", "USER")
+                .build();
+
+        return new InMemoryUserDetailsManager(user, admin);
     }
+
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(authorizeRequests -> authorizeRequests
-                .requestMatchers(HttpMethod.GET,"employee/fetch-all").hasAnyRole("admin","user")
-                .requestMatchers(HttpMethod.POST,"employee/add").hasRole("admin")
-                .requestMatchers(HttpMethod.PUT,"employee/update/{id}").hasRole("admin")
-                .requestMatchers(HttpMethod.DELETE,"employee/delete/{id}").hasRole("admin")
-                .anyRequest().authenticated()).httpBasic(Customizer.withDefaults());
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
+
+        http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET, "/1.0/employee/fetch-all")
+                        .hasAnyRole("ADMIN", "USER")
+                        .requestMatchers(HttpMethod.POST, "/1.0/employee/add")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/1.0/employee/update/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/1.0/employee/delete/**")
+                        .hasRole("ADMIN")
+                        .anyRequest().authenticated()).httpBasic(Customizer.withDefaults());
+
         return http.build();
     }
 }
