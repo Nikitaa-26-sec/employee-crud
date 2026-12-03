@@ -4,7 +4,6 @@ package com.sample.employee.controller;
 import com.sample.employee.entity.Employee;
 import com.sample.employee.service.EmployeeService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
