@@ -24,19 +24,15 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
 
-    // CSRF Token Endpoint
     @GetMapping("/csrf")
     public CsrfToken getCsrfToken(CsrfToken csrfToken) {
         return csrfToken;
     }
 
-    // Add Employee
     @PostMapping("/add")
     public ResponseEntity<Map<String, Object>> addEmployee(
             @Valid @RequestBody Employee employee) {
-
         Employee employees = employeeService.addEmployee(employee);
-
         Map<String, Object> map = new HashMap<>();
         map.put("employee", employees);
         map.put("message", "created");
@@ -45,7 +41,7 @@ public class EmployeeController {
         return new ResponseEntity<>(map, HttpStatus.CREATED);
     }
 
-    // Fetch All Employees
+
     @GetMapping("/fetch-all")
     public ResponseEntity<Map<String, Object>> getEmployee() {
 
@@ -59,7 +55,6 @@ public class EmployeeController {
         return ResponseEntity.ok(map);
     }
 
-    // Update Employee
     @PutMapping("/update/{id}")
     public ResponseEntity<Map<String, Object>> updateEmployee(
             @PathVariable Long id,

@@ -55,10 +55,8 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/1.0/employee/fetch-all")
                         .hasAnyRole("ADMIN", "USER")
-                        .requestMatchers(HttpMethod.GET, "/1.0/csrf")
-                        .hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.POST, "/1.0/employee/add")
-                        .hasAnyRole("ADMIN", "USER")
+                        .hasAnyRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/1.0/employee/update/**")
                         .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/1.0/employee/delete/**")
