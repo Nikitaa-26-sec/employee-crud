@@ -1,5 +1,4 @@
 $kind: http-request
-name: http://localhost:9090/1.0/employee/update/
 description: ""
 url: http://localhost:8080/employee/update/1
 method: PUT

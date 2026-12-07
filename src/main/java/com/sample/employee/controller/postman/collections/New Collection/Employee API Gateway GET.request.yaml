@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/1.0/employee/fetch-all
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: admin
+    password: Admin123
+order: 7000

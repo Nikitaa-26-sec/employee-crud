@@ -1,5 +1,4 @@
 $kind: http-request
-name: http://localhost:9090/1.0/employee/delete
 url: http://localhost:8080/employee/delete/2
 method: DELETE
 order: 4000

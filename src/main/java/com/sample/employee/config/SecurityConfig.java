@@ -40,7 +40,7 @@ public class SecurityConfig {
                 .build();
 
         UserDetails admin = User.builder()
-                .username("Admin")
+                .username("admin")
                 .password(passwordEncoder.encode(adminPassword))
                 .roles("ADMIN", "USER")
                 .build();
@@ -55,8 +55,10 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/1.0/employee/fetch-all")
                         .hasAnyRole("ADMIN", "USER")
+                        .requestMatchers(HttpMethod.GET, "/1.0/csrf")
+                        .hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.POST, "/1.0/employee/add")
-                        .hasRole("ADMIN")
+                        .hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.PUT, "/1.0/employee/update/**")
                         .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/1.0/employee/delete/**")

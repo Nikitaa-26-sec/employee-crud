@@ -1,0 +1,21 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/employee-client/update/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\":\"ABC\",\r
+
+    \    \"dept\":\"SE\",\r
+
+    \    \"email\":\"abc@gmail.com\"\r
+
+    }"
+auth:
+  type: basic
+  credentials:
+    username: admin
+    password: Admin123
+order: 5777
